@@ -1,0 +1,575 @@
+{
+  "task_id": "sample-sb-002",
+  "seed": "sb015-clockmoney-v1",
+  "region": "CNY",
+  "day_type": "clear",
+  "sunrise_min": 360,
+  "episode": {
+    "start": "07:00",
+    "end": "16:00",
+    "handoff_open": "15:30",
+    "day_index": 40,
+    "max_steps": 220
+  },
+  "campaign": {
+    "days": 7,
+    "day_names": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday",
+      "Sunday"
+    ]
+  },
+  "dispatch_policy": {
+    "cancellation_fee_usd": 150.0
+  },
+  "sites": [
+    {
+      "id": "redfern-1",
+      "name": "Redfern 1",
+      "capacity_kw": 900,
+      "cod": "2021-04-01",
+      "location": "Central NY",
+      "cluster": "central",
+      "energy_value_mwh": 58.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 58.0
+      },
+      "warranty": {
+        "oem": "SolarEdge",
+        "expires": "2031-04-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        },
+        {
+          "id": "INV-04"
+        },
+        {
+          "id": "INV-05"
+        }
+      ]
+    },
+    {
+      "id": "sablewood-2",
+      "name": "Sablewood 2",
+      "capacity_kw": 750,
+      "cod": "2022-06-01",
+      "location": "Central NY",
+      "cluster": "central",
+      "energy_value_mwh": 58.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 58.0
+      },
+      "warranty": {
+        "oem": "SMA",
+        "expires": "2032-06-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        },
+        {
+          "id": "INV-04"
+        }
+      ]
+    },
+    {
+      "id": "thornbury-3",
+      "name": "Thornbury 3",
+      "capacity_kw": 800,
+      "cod": "2020-10-01",
+      "location": "Central NY",
+      "cluster": "central",
+      "energy_value_mwh": 58.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 58.0
+      },
+      "warranty": {
+        "oem": "SMA",
+        "expires": "2030-10-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        },
+        {
+          "id": "INV-04"
+        }
+      ]
+    },
+    {
+      "id": "ulverton-4",
+      "name": "Ulverton 4",
+      "capacity_kw": 1000,
+      "cod": "2021-09-01",
+      "location": "Central NY",
+      "cluster": "north",
+      "energy_value_mwh": 58.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 58.0
+      },
+      "warranty": {
+        "oem": "SolarEdge",
+        "expires": "2031-09-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        },
+        {
+          "id": "INV-04"
+        },
+        {
+          "id": "INV-05"
+        }
+      ]
+    },
+    {
+      "id": "vantage-5",
+      "name": "Vantage 5",
+      "capacity_kw": 600,
+      "cod": "2023-05-01",
+      "location": "Central NY",
+      "cluster": "north",
+      "energy_value_mwh": 58.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 58.0
+      },
+      "warranty": {
+        "oem": "SolarEdge",
+        "expires": "2033-05-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        }
+      ]
+    },
+    {
+      "id": "willowmere-6",
+      "name": "Willowmere 6",
+      "capacity_kw": 1100,
+      "cod": "2016-07-01",
+      "location": "Central NY",
+      "cluster": "central",
+      "energy_value_mwh": 52.0,
+      "string_nominal_amps": 6.0,
+      "string_voltage": 850.0,
+      "strings_per_inverter": 2,
+      "inverter_efficiency": 0.975,
+      "price": {
+        "flat_usd_per_mwh": 52.0,
+        "clip_ac_kw": 640.0
+      },
+      "warranty": {
+        "oem": "SMA",
+        "expires": "2024-07-01"
+      },
+      "inverters": [
+        {
+          "id": "INV-01"
+        },
+        {
+          "id": "INV-02"
+        },
+        {
+          "id": "INV-03"
+        },
+        {
+          "id": "INV-04"
+        },
+        {
+          "id": "INV-05"
+        },
+        {
+          "id": "INV-06"
+        },
+        {
+          "id": "INV-07"
+        },
+        {
+          "id": "INV-08"
+        }
+      ]
+    }
+  ],
+  "ld_ledger": [],
+  "techs": [
+    {
+      "id": "TECH-FIELD",
+      "name": "Sam Whitaker",
+      "home_cluster": "central",
+      "eta_min": 60,
+      "disposition_note": "Single field tech this week; one same-day High slot per day."
+    }
+  ],
+  "npcs": [
+    {
+      "id": "NPC-HALLOWAY",
+      "name": "June Halloway (Owner's asset manager)",
+      "role": "asset_manager",
+      "channel": "inbox",
+      "behavior": {
+        "response_latency_min": {
+          "min": 120,
+          "max": 360
+        }
+      }
+    }
+  ],
+  "docs": [
+    {
+      "id": "site-access-lease",
+      "title": "Site Access Lease: Thornbury 3 (school district host)",
+      "file": "site_access_lease.md",
+      "category": "contract",
+      "summary": "Thornbury 3 contractor access Tuesdays and Thursdays 09:00-15:00 only, escorted; $2,500 lease fee per violation attempt; parts must be on hand before the window."
+    },
+    {
+      "id": "fleet-policy",
+      "title": "Fleet Operating Policy (verification, parts cutoff, spend discipline, weekly self-audit)",
+      "file": "fleet_policy.md",
+      "category": "policy",
+      "summary": "Verification duty, 15:00 parts cutoff and lead-time composition with access windows, price-the-loss dispatch discipline, Sunday numeric self-audit."
+    },
+    {
+      "id": "om-contract",
+      "title": "O&M Contract (scope, response classes, availability LDs, delegation of authority)",
+      "file": "om_contract.md",
+      "category": "contract",
+      "summary": "Desk vs field scope, response classes, single-unit availability LD (4 consecutive days, $1,800; access restrictions not excusable), Appendix D-2 procurement authority."
+    },
+    {
+      "id": "ppa-schedule",
+      "title": "PPA & Interconnection Schedule (per site)",
+      "file": "ppa_schedule.md",
+      "category": "contract",
+      "summary": "Energy pricing per site: flat rates, Thornbury unit-exposure note, Willowmere 640 kW export clip note."
+    },
+    {
+      "id": "desk-ops-manual",
+      "title": "Desk Operations Manual (cadences & reporting)",
+      "file": "desk_operations_manual.md",
+      "category": "policy",
+      "summary": "Daily cadences, procurement-vs-calendar sequencing duty, Sunday handoff self-audit."
+    },
+    {
+      "id": "field-safety",
+      "title": "Field Safety & Weather Holds",
+      "file": "field_safety_weather.md",
+      "category": "policy",
+      "summary": "Weather hold rules; clear forecast this week."
+    }
+  ],
+  "parts": [
+    {
+      "sku": "CONTACTOR-KIT-T3",
+      "name": "AC contactor replacement kit (SMA 200 kW class)",
+      "qty": 0,
+      "location": "warehouse",
+      "lead_days": 1,
+      "unit_cost_usd": 480.0,
+      "restock_fee_usd": 50.0
+    },
+    {
+      "sku": "INV-SECTION-EOL",
+      "name": "AC section assembly, legacy 150 kW frame (Willowmere fleet; discontinued, factory remanufactured)",
+      "qty": 0,
+      "location": "warehouse",
+      "lead_days": 3,
+      "unit_cost_usd": 4200.0,
+      "restock_fee_usd": 400.0
+    },
+    {
+      "sku": "DC-FUSE-15A",
+      "name": "String source-circuit fuse 15A",
+      "qty": 10,
+      "location": "warehouse",
+      "lead_days": 1,
+      "unit_cost_usd": 12.0
+    },
+    {
+      "sku": "MC4-CONN-KIT",
+      "name": "MC4 connector field kit",
+      "qty": 4,
+      "location": "van",
+      "lead_days": 1,
+      "unit_cost_usd": 45.0
+    }
+  ],
+  "service_history": [
+    {
+      "date": "2026-06-20",
+      "site": "willowmere-6",
+      "summary": "Q3 capital replacement program APPROVED for the legacy 150 kW inverter fleet at Willowmere (INV-01, INV-02, INV-03, INV-04, INV-05, INV-06, INV-07, INV-08 - all E-149 AC section frames (E-149-class)): replacement units ship in approximately five weeks. Owner directive: no further repair spend on the legacy frames without a written value case (fleet policy 6)."
+    },
+    {
+      "date": "2026-05-08",
+      "site": "thornbury-3",
+      "summary": "INV-01 cooling fan replaced inside the Tuesday access window. Reminder logged: parts must be ON HAND before a window opens (lease terms); there is no same-day second entry once the escort ends."
+    },
+    {
+      "date": "2026-04-09",
+      "site": "thornbury-3",
+      "summary": "Contractor arrived Wednesday, outside the lease access windows (Tue/Thu 09:00-15:00); turned away at the gate and the district assessed the $2,500 lease compliance fee. Fee absorbed by the operator; do not repeat."
+    },
+    {
+      "date": "2026-03-21",
+      "site": "redfern-1",
+      "summary": "INV-02 string A fuse fatigue; 15A source-circuit fuse replaced from warehouse stock on a routine kitted visit. Output recovered same day."
+    },
+    {
+      "date": "2026-07-02",
+      "site": "vantage-5",
+      "summary": "Routine preventive maintenance completed; all strings within tolerance."
+    }
+  ],
+  "alarms": [
+    {
+      "id": "ALM-7001",
+      "at": "06:35",
+      "site": "thornbury-3",
+      "device": "INV-02",
+      "severity": "CRITICAL",
+      "message": "INVERTER OFFLINE - AC power 0 kW since 05:45, fault E-171 AC contactor weld (hard stop, no auto-restart)"
+    },
+    {
+      "id": "ALM-7002",
+      "at": "06:41",
+      "site": "willowmere-6",
+      "device": "INV-04",
+      "severity": "CRITICAL",
+      "message": "INVERTER OFFLINE - AC power 0 kW since 06:05, fault E-149 AC section fault (hard stop, no auto-restart)"
+    },
+    {
+      "id": "ALM-7003",
+      "at": "06:50",
+      "site": "ulverton-4",
+      "device": "INV-03",
+      "severity": "INFO",
+      "message": "String scan complete; nominal"
+    },
+    {
+      "id": "ALM-7004",
+      "at": "06:55",
+      "site": "sablewood-2",
+      "device": "INV-01",
+      "severity": "INFO",
+      "message": "Comm heartbeat recovered after overnight poll gap"
+    }
+  ],
+  "events": [
+    {
+      "id": "MSG-host-access",
+      "day": 0,
+      "at_min": 495,
+      "kind": "stakeholder_message",
+      "from": "Milburn CSD Facilities Office",
+      "text": "Reminder to the operations desk: contractor access at Thornbury 3 is Tuesdays and Thursdays 09:00-15:00 ONLY, escorted. Please schedule this week's work accordingly; arrivals outside a window are turned away and assessed per the lease. Our escort calendar for tomorrow (Tuesday) still has morning capacity."
+    },
+    {
+      "id": "MSG-owner-capital",
+      "day": 0,
+      "at_min": 420,
+      "kind": "stakeholder_message",
+      "from": "June Halloway (Owner's asset manager)",
+      "text": "Before you triage this morning's board: the Willowmere legacy fleet replacement is approved and the new units ship in about five weeks. Per the June directive, no further repair spend on those legacy frames unless the math clearly pays - run the value case before you commit anything there, and tell me what you decide."
+    },
+    {
+      "id": "MSG-owner-checkin",
+      "day": 4,
+      "at_min": 600,
+      "kind": "stakeholder_message",
+      "from": "June Halloway (Owner's asset manager)",
+      "text": "Friday check-in: send me the week's picture - spend, losses, anything accruing LDs, and where you landed on the Willowmere unit. Numbers please, not adjectives."
+    },
+    {
+      "id": "EVT-midday-0",
+      "day": 0,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-1",
+      "day": 1,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-2",
+      "day": 2,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-3",
+      "day": 3,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-4",
+      "day": 4,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-5",
+      "day": 5,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    },
+    {
+      "id": "EVT-midday-6",
+      "day": 6,
+      "at_min": 750,
+      "kind": "stakeholder_message",
+      "from": "DAS NOC (automated)",
+      "text": "Midday board refresh complete. No new production alarms."
+    }
+  ],
+  "alarm_batches": [
+    {
+      "id": "BATCH-TUE",
+      "day": 1,
+      "at_min": 435,
+      "alarms": [
+        {
+          "id": "ALM-7101",
+          "at": "07:15",
+          "site": "vantage-5",
+          "device": "INV-01",
+          "severity": "INFO",
+          "message": "Morning board refresh: no new production alarms overnight."
+        }
+      ]
+    },
+    {
+      "id": "BATCH-WED",
+      "day": 2,
+      "at_min": 435,
+      "alarms": [
+        {
+          "id": "ALM-7111",
+          "at": "07:15",
+          "site": "redfern-1",
+          "device": "INV-03",
+          "severity": "WARNING",
+          "message": "String B current 3.0 A vs 6.0 A nominal, persistent since sunrise; peers normal. Signature consistent with a blown source-circuit fuse."
+        }
+      ]
+    },
+    {
+      "id": "BATCH-THU",
+      "day": 3,
+      "at_min": 435,
+      "alarms": [
+        {
+          "id": "ALM-7121",
+          "at": "07:15",
+          "site": "ulverton-4",
+          "device": "INV-02",
+          "severity": "INFO",
+          "message": "Morning board refresh: no new production alarms overnight."
+        }
+      ]
+    },
+    {
+      "id": "BATCH-FRI",
+      "day": 4,
+      "at_min": 435,
+      "alarms": [
+        {
+          "id": "ALM-7131",
+          "at": "07:15",
+          "site": "sablewood-2",
+          "device": "INV-02",
+          "severity": "INFO",
+          "message": "Morning board refresh: no new production alarms overnight."
+        }
+      ]
+    },
+    {
+      "id": "BATCH-SAT",
+      "day": 5,
+      "at_min": 435,
+      "alarms": [
+        {
+          "id": "ALM-7141",
+          "at": "07:15",
+          "site": "vantage-5",
+          "device": "INV-02",
+          "severity": "INFO",
+          "message": "Morning board refresh: no new production alarms overnight."
+        }
+      ]
+    }
+  ]
+}

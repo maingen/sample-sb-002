@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""sb — SolarBench tool CLI for terminal agents.
+
+Talks newline-JSON RPC to the trusted env server over TCP.
+
+  sb trigger              show goal, clock, and the open alarm board
+  sb tools                list available tools
+  sb schema <tool>        full JSON schema for one tool
+  sb call <tool> [JSON]   run a tool, e.g.  sb call get_alarms '{"size": 25}'
+
+Only agent-facing methods exist here. The episode ends when you call
+submit_report or finish_shift (the `done` flag flips to true).
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import socket
+import sys
+
+HOST = os.environ.get("SB_ENV_HOST", "envsrv")
+PORT = int(os.environ.get("SB_ENV_PORT", "9411"))
+
+
+def _connect(timeout: float) -> socket.socket:
+    # Under Harbor's egress-control sidecar every service shares one network
+    # namespace: the compose DNS name doesn't resolve, but envsrv's port is
+    # on loopback. Try the compose hostname first (public mode), then fall
+    # back to loopback (hermetic mode).
+    try:
+        return socket.create_connection((HOST, PORT), timeout=timeout)
+    except socket.gaierror:
+        return socket.create_connection(("127.0.0.1", PORT), timeout=timeout)
+
+
+def rpc(method: str, **payload):
+    req = {"id": 1, "method": method, **payload}
+    with _connect(120) as s:
+        s.sendall((json.dumps(req) + "\n").encode())
+        buf = bytearray()
+        while b"\n" not in buf:
+            chunk = s.recv(65536)
+            if not chunk:
+                raise ConnectionError("env server closed connection")
+            buf.extend(chunk)
+    resp = json.loads(bytes(buf).split(b"\n")[0].decode())
+    if not resp.get("ok"):
+        print(f"ERROR: {resp.get('error', 'rpc failed')}", file=sys.stderr)
+        sys.exit(1)
+    return resp
+
+
+def main() -> int:
+    argv = sys.argv[1:]
+    if not argv or argv[0] in {"-h", "--help"}:
+        print(__doc__.strip())
+        return 0
+    cmd = argv[0]
+
+    if cmd == "trigger":
+        print(rpc("trigger")["result"])
+        return 0
+
+    if cmd == "tools":
+        for t in rpc("schemas")["result"]:
+            desc = (t.get("description") or "").split("\n")[0][:100]
+            print(f"{t['name']:28s} {desc}")
+        return 0
+
+    if cmd == "schema":
+        if len(argv) < 2:
+            print("usage: sb schema <tool>", file=sys.stderr)
+            return 2
+        for t in rpc("schemas")["result"]:
+            if t["name"] == argv[1]:
+                print(json.dumps(t, indent=2))
+                return 0
+        print(f"no such tool: {argv[1]}", file=sys.stderr)
+        return 1
+
+    if cmd == "call":
+        if len(argv) < 2:
+            print("usage: sb call <tool> ['{\"arg\": ...}']", file=sys.stderr)
+            return 2
+        name = argv[1]
+        try:
+            args = json.loads(argv[2]) if len(argv) > 2 else {}
+        except json.JSONDecodeError as e:
+            print(f"args must be a JSON object: {e}", file=sys.stderr)
+            return 2
+        if not isinstance(args, dict):
+            print("args must be a JSON object", file=sys.stderr)
+            return 2
+        resp = rpc("call", name=name, args=args)
+        print(json.dumps(resp["result"], indent=2, default=str))
+        print(f"\n[clock {resp.get('clock')}]"
+              + ("  [EPISODE DONE]" if resp.get("done") else ""))
+        return 0
+
+    print(f"unknown command: {cmd}\n\n{__doc__.strip()}", file=sys.stderr)
+    return 2
+
+
+if __name__ == "__main__":
+    sys.exit(main())

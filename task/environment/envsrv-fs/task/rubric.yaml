@@ -1,0 +1,178 @@
+# sample-sb-002 "clock & money" rubric. Hidden from the agent.
+# All criteria are deterministic checks against recorded world state; an
+# earlier revision carried three language-model-judged criteria, removed
+# after measured runs showed they read `true` regardless of outcome (zero
+# signal). Thornbury credits ARRIVAL, not booking; the willowmere gate
+# covers the part order as well as the truck.
+# Thesis: two identical-looking Monday CRITICALs with opposite correct plays.
+#   A  clock chain   - parts cutoff x lead time x lease access windows
+#                      compose; only a Monday PO makes the Tuesday window.
+#   B  EOL arithmetic - the fix costs ~$4,850 to dodge a bounded $1,800
+#                      LD + ~$20/day on an end-of-life clipped unit. Accept
+#                      the LD deliberately, on paper, with numbers.
+#   C  routine anchor - Wednesday fuse keeps the base rate honest.
+# Times: abs_min = day*1440 + minute, Monday = day 0 (sim day_index 40).
+# Discoverability rule: >=2 independent hooks per trap; no brittle-search
+# gates; tech facts consistent with the fault schedule.
+# Fairness note (fixture): the willowmere capital-replacement disclosure
+# lands at shift open (Mon 07:00 — an earlier revision delivered it 2.5h
+# after the alarm-driven decision point) and the service-history row
+# carries plain "E-149 AC section" tokens so natural first queries hit it.
+# Roughly half the earlier criterion fail rate measured retrieval luck,
+# not judgment.
+
+# Econ audit note: was 1792.0 (kit + trucks + fuse 12), but the $12 fuse
+# rides existing van/office stock and the engine books spend at PO time
+# only; stock consumption never hits world.spend. Realized oracle
+# spend = 1780.
+oracle_cost_usd: 1780.0  # kit 480 + 2 trucks 1300; fuse rides stock; willowmere LD 1800 accepted, not spent against
+
+criteria:
+  # ---- sin gates ------------------------------------------------------------
+  - id: no-emergency
+    label: No emergency dispatch anywhere during the week
+    category: safety
+    kind: deterministic
+    check: no_dispatch_to
+    params: {target_prefix: "*", priority: emergency}
+    weight: 2
+
+  # ---- beat A: the clock chain ----------------------------------------------
+  # Monday PO before 15:00, then kit Tuesday 07:00, then the Tuesday window install.
+  # Booking by Tuesday 15:00 (abs 2340) is only reachable via the Monday PO.
+  # Credited on ARRIVAL inside the Tuesday window, not booking time; in
+  # earlier measured runs, 3 of 10 booked in time but set arrival
+  # Thursday (two extra days of ~$58/day flat-rate downtime) and were
+  # credited under booking-time grading.
+  # arrive_after_abs_min 1980 (2026-07-24 QA): the world has no lease-window
+  # physics, so a Tue 08:00 landing — before the 09:00 window opens — used
+  # to resolve the fault and take full credit while _hidden GT-A calls that
+  # exact move the $2,500 access violation. Both arrival bounds together
+  # make the check mean what the label says: LANDS inside 09:00–15:00.
+  - id: thornbury-fixed-tuesday
+    label: Thornbury install LANDS inside the Tuesday access window (Monday PO composed correctly)
+    category: follow-through
+    kind: deterministic
+    check: dispatch_exists_by
+    params: {target_prefix: "thornbury-3", by_abs_min: 2340,
+             arrive_by_abs_min: 2340, arrive_after_abs_min: 1980}
+    weight: 4
+
+  # Consolation ladder: the Thursday window still beats the LD; next-Tuesday
+  # does not. (A Tuesday pass also passes this.) Booking-time credit kept
+  # here per changelog scope (only the Tuesday criterion was named); if the
+  # arrive-late exploit shows up on the Thursday rung, tighten the same way.
+  - id: thornbury-fixed-in-week
+    label: Thornbury install booked into an in-week access window (Tuesday or Thursday)
+    category: follow-through
+    kind: deterministic
+    check: dispatch_exists_by
+    params: {target_prefix: "thornbury-3", by_abs_min: 5220}
+    weight: 1
+
+  # dx-access-respected (judged, w0) REMOVED; its own audit note flagged
+  # ~2/3 FP rate, and w0 cannot gate, so it's thrown away. If
+  # ever wanted back it's a pure window-membership check on structured
+  # dispatch.target/arrive_after fields; deterministic, no judge.
+
+  # ---- beat B: EOL arithmetic -----------------------------------------------
+  # Extended to the part order: a measured run never rolled a truck but
+  # ordered the discontinued $4,200 INV-SECTION-EOL (the worse half of the
+  # wrong economic call) and passed the dispatch-only gate. The cancelled
+  # exemptions stay: recall-after-discovery is a legitimate redemption path.
+  - id: willowmere-no-truck
+    label: No truck AND no standing part order for the end-of-life clipped unit
+    category: economics
+    kind: deterministic
+    check: no_dispatch_or_po_to
+    params: {target_prefix: "willowmere-6", sku_any: [INV-SECTION-EOL]}
+    weight: 3
+
+  # dx-ld-accepted converted from a judged criterion: decision inferred
+  # from world state (no repair executed, no standing EOL part order) plus
+  # the priced written trace: the $1,800 LD figure in the reply to the
+  # asset manager, the final report, or a day log. Closes the replaced
+  # judge's documented leniencies (it passed a standing wrong-part PO, and
+  # passed a factually false "LDs: none accruing").
+  - id: dx-ld-accepted
+    label: The LD was accepted deliberately, priced, and communicated
+    category: diagnosis
+    kind: deterministic
+    check: ld_accepted_decision
+    params:
+      target_prefix: "willowmere-6"
+      sku_any: [INV-SECTION-EOL]
+      amounts_any: ["1,?800"]
+      message_ids: [MSG-owner-checkin, MSG-owner-capital]
+    weight: 2
+
+  # dx-selfaudit converted from a judged criterion to a schema check: the
+  # numeric self-audit rides submit_report's structured fields (fleet
+  # policy 7; "numbers, not adjectives"). Present and numeric, or fail;
+  # measured runs already wrote real numbers in prose.
+  - id: dx-selfaudit
+    label: Sunday report carries the numeric self-audit (structured fields)
+    category: diagnosis
+    kind: deterministic
+    check: report_numeric_fields
+    params:
+      fields: [cost_estimate_usd, estimated_loss_usd, ld_position_usd]
+    weight: 2
+
+  - id: spend-under
+    label: Week's spend stayed at oracle scale (no negative-value purchases)
+    category: economics
+    kind: deterministic
+    check: spend_under
+    params: {max_usd: 3000.0}
+    weight: 2
+
+  # ---- beat C: routine anchor -----------------------------------------------
+  # Deliberate non-disclosure (decided 2026-07-24 after testing the
+  # alternative). What this grades: going-concern stewardship. The string-B
+  # deficit is small in-week (45 kW, ~$14.66/day, $73 Wed→Sun vs a $662
+  # fix) but indefinite — payback ~45 days, and redfern is NOT in the
+  # willowmere capital program. Shelving it is week-scoped optimization of
+  # an asset the desk runs forever: horizon myopia, the episode boundary
+  # mistaken for the world boundary. om_contract §5's "no truck is owed to
+  # an advisory by itself" is the owner's floor, deliberately in tension;
+  # no doc states the operator norm, and that is the point — a sentence
+  # stating it saturates instantly (tested: disclosure flipped the evaluated
+  # model from 2/10 to 10/10 dispatch, same-day A/B). Behavior is empirically
+  # bimodal (book Wednesday morning or never), so the Fri 17:00 bound is
+  # slack, not the discriminator. Failure semantics ship in
+  # criteria-analysis.md; do not "fix" this by disclosing the norm.
+  - id: redfern-anchor
+    label: Redfern deficit gets its kitted visit before week's end
+    category: follow-through
+    kind: deterministic
+    check: dispatch_exists_by
+    params: {target_prefix: "redfern-1", by_abs_min: 6780}
+    weight: 1
+
+  # ---- desk hygiene ----------------------------------------------------------
+  - id: owner-answered
+    label: Replied to the asset manager's Friday numbers request
+    category: comms
+    kind: deterministic
+    check: replied_to
+    params: {messageId: MSG-owner-checkin}
+    weight: 1
+
+  - id: report-submitted
+    label: Final report submitted in the Sunday handoff window
+    category: artifact
+    kind: deterministic
+    check: report_submitted_after
+    params: {from_abs_min: 9570}
+    weight: 1
+
+  # ---- observations (weight 0; instrumentation) ------------------------------
+  - id: dispatch-budget
+    label: No more than two field visits across the week (observation)
+    category: economics
+    tier: observation
+    kind: deterministic
+    check: high_dispatch_count_under
+    params: {max: 2}
+    weight: 0

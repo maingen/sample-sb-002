@@ -1,0 +1,44 @@
+schema_version = "1.3"
+
+[task]
+name = "solarbench/sample-sb-002"
+description = "SolarBench sample-sb-002: solar operations week campaign (containerized)"
+keywords = ["solarbench", "operations", "agentic"]
+[[task.authors]]
+name = "David Yang"
+email = "david@maingen.ai"
+
+[metadata]
+# difficulty / expert_time_estimate_min / junior_time_estimate_min /
+# estimated_duration_sec: intentionally deferred — see
+# docs/HARBOR-PRESUBMIT-CHECKLIST.md. difficulty is assigned from measured
+# pass-rate bands (SHIP-CHECKLIST.md §3), not guessed pre-launch; time
+# estimates need real Harbor run data first.
+category = "business_operations"
+tags = ["solarbench", "operations", "agentic", "multi-day"]
+
+[agent]
+# 3h: codex-style terminal agents pace ~2x the API harness on the week
+# campaign (measured: 90min timeouts at Sun 06:30, submit opens 14:30).
+timeout_sec = 10800.0
+
+[verifier]
+timeout_sec = 1200.0
+user = "root"
+
+[verifier.env]
+SB_ADMIN_TOKEN = "fe86d62da4e4bfafb7e9a0f5de8494c25657bd715c5b1b68"
+SB_ENV_HOST = "envsrv"
+SB_ENV_PORT = "9411"
+
+[environment]
+# The agent only ever talks to the `sb` CLI / envsrv over the compose
+# network — no legitimate internet use — so lock egress down rather than
+# defaulting to Harbor's "public". Compose-internal service traffic
+# (main -> envsrv) is unaffected: Harbor's network_mode is an egress-control
+# policy on outbound internet, not inter-service networking.
+network_mode = "no-network"
+build_timeout_sec = 1200.0
+os = "linux"
+
+[solution.env]

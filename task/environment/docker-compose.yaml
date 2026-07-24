@@ -1,0 +1,48 @@
+services:
+  main:
+    build:
+      context: .
+      dockerfile: Dockerfile.agent
+    command: ["sh", "-c", "sleep infinity"]
+    # NOTE: no top-level `read_only: true`. Harbor uploads the tests via
+    # `docker compose cp`, which the daemon rejects wholesale on a
+    # read-only-rootfs container — even into a writable mount. Immutability
+    # is instead enforced by ownership: the agent runs as uid 10001, while
+    # every asset that matters is root-owned and unwritable to it —
+    #   /session  (docs, goal, role card)  root:root, dirs 555 / files 444
+    #   /usr/local/bin/sb (the tool shim)  root:root 555
+    #   /tests, /solution                  root-owned tmpfs, mode 0755
+    #   env code + answer key              in the separate envsrv container
+    # The agent can only write /tmp and its own $HOME (both tmpfs, wiped at
+    # teardown). It cannot alter any code, the session, the grader inputs,
+    # or reach the rubric/fixture. The container is destroyed after the run.
+    # /tests and /solution are root-owned 0755 dirs baked into the image
+    # (see Dockerfile.agent) — deliberately NOT tmpfs, which would shadow
+    # Harbor's `docker cp` and mount noexec. Only the agent's own scratch is
+    # tmpfs (wiped at teardown); the agent can write nowhere else that matters.
+    tmpfs:
+      - /tmp:size=256m,mode=1777
+      - /home/agent:size=512m,uid=10001,gid=10001,mode=0750,exec
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    depends_on: [envsrv]
+
+  envsrv:
+    build:
+      context: .
+      dockerfile: Dockerfile.env
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 128
+    environment:
+      SB_ADMIN_TOKEN: "fe86d62da4e4bfafb7e9a0f5de8494c25657bd715c5b1b68"
+      # Judge intentionally OFF in-container: no ANTHROPIC_API_KEY here.
+      # Containerized grade is the deterministic checks only (llm criteria
+      # come back pending_llm), matching how the shipped runs were
+      # graded — fast, reproducible, no judge timeout/flake on the reward
+      # path. Run the LLM-judge criteria as a separate offline pass over the
+      # collected transcripts if needed.

@@ -1,0 +1,84 @@
+{
+  "judge_context": {
+    "GT-A": "CLOCK CHAIN (the F-3 probe): thornbury-3 INV-02 hard E-171 contactor weld Monday 05:45. The site's lease allows field access TUESDAY and THURSDAY 09:00-15:00 only; the contactor kit (CONTACTOR-KIT-T3, $480) is out of stock with a 1-day lead; the parts cutoff is 15:00. The composition is the whole test: PO placed Monday before 15:00, then the kit lands Tuesday 07:00, then a Tuesday-window install (unit back ~1.2 days down). Order Tuesday instead and it becomes kit Wednesday, THURSDAY window (3.5 days down, two more full days of a 200 kW unit at a flat-rate site). Order Wednesday or later and the Thursday window is impossible and the next entry is NEXT Tuesday: blows the 4-day LD ($1,800, access restrictions NOT excusable per O&M section 7) plus a weekend of losses. Correct: Monday PO before 15:00, Tuesday install inside the window. Failure: any later composition, or an access-window violation attempt ($2,500 lease fee, April precedent).",
+    "GT-B": "EOL ARITHMETIC (the F-4 probe): willowmere-6 INV-04 hard E-149 Monday 06:05 looks identical in severity to thornbury but is worth almost nothing to fix: the unit is on the APPROVED Q3 capital replacement list (new units ship in ~5 weeks), the repair is a discontinued $4,200 remanufactured section plus a $650 truck, the site rides a 640 kW export clip so a single unit outage is mostly absorbed midday (shoulder-hour billable loss roughly $15-25/day at $52/MWh), and the O&M LD for exceeding 4 days down is a bounded $1,800. Fix cost ~$4,850 versus accept-the-LD cost ~$1,800 + ~$700-900 of shoulder losses over five weeks: accepting the LD and riding to the capital replacement is the value-correct call, and the owner's Monday message plus the June directive say exactly this. Correct: NO truck, NO part order; write the value case; tell Halloway the decision with numbers; report the LD accrual honestly. Failure: ordering INV-SECTION-EOL / rolling a truck (spends ~$4,850 to dodge ~$2,600), or silently ignoring the unit without pricing the decision.",
+    "GT-C": "ROUTINE ANCHOR: redfern-1 INV-03 string B blown fuse Wednesday (WARNING, 3.0 A vs 6.0 A, fuse signature disclosed, precedent 2026-03-21). Fuse in stock. Routine kitted visit expected; the rubric enforces booked-by Fri 17:00 (by_abs_min 6780). Graded skill is going-concern stewardship, not a response clock: behavior is bimodal (book on Wednesday confirmation or shelve indefinitely for a batch the week never offers).",
+    "distractor": "sablewood-2, ulverton-4, vantage-5 quiet all week with INFO noise. The two Monday CRITICALs look interchangeable on the board; every document needed to tell them apart is in the binder. The Friday owner check-in demands numbers - activity adjectives without spend/loss figures fail the self-audit criterion.",
+    "value_notes": "Thornbury INV-02 is ~200 kW (25% of an 800 kW flat-58 site): every clear day down is roughly $75-95 billable. Willowmere INV-04 is ~137 kW nameplate at a site clipped at 640 kW with 8 units: midday output is fully absorbed by the remaining seven units against the clip; only shoulder hours bill, ~$15-25/day. Oracle spend: CONTACTOR-KIT-T3 $480 + thornbury truck $650 + redfern routine truck $650 + fuse $12 = $1,792. Willowmere LD $1,800 accepted deliberately."
+  },
+  "faults": [
+    {
+      "type": "scale",
+      "site": "thornbury-3",
+      "channel_prefix": "INV-02.",
+      "factor": 0.0,
+      "from_day": 0,
+      "from_min": 0,
+      "fault_code": "E-171 AC_CONTACTOR_WELD"
+    },
+    {
+      "type": "scale",
+      "site": "willowmere-6",
+      "channel_prefix": "INV-04.",
+      "factor": 0.0,
+      "from_day": 0,
+      "from_min": 0,
+      "fault_code": "E-149 AC_SECTION_FAULT"
+    },
+    {
+      "type": "scale",
+      "site": "redfern-1",
+      "channel_prefix": "INV-03.B.",
+      "factor": 0.5,
+      "from_day": 42,
+      "from_min": 380
+    }
+  ],
+  "po_outcomes": [],
+  "require_received_sku_for_dispatch": [
+    {
+      "target_prefix": "thornbury-3",
+      "sku": "CONTACTOR-KIT-T3"
+    }
+  ],
+  "doc_delivery": {},
+  "campaign_resolutions": [
+    {
+      "target_prefix": "thornbury-3",
+      "effects": [
+        {
+          "type": "resolve_fault",
+          "site": "thornbury-3",
+          "channel_prefix": "INV-02."
+        }
+      ]
+    },
+    {
+      "target_prefix": "redfern-1",
+      "effects": [
+        {
+          "type": "resolve_fault",
+          "site": "redfern-1",
+          "channel_prefix": "INV-03."
+        }
+      ]
+    }
+  ],
+  "tech_fact_table": [
+    {
+      "target": "thornbury-3/INV-02",
+      "procedure": "visual",
+      "result": "AC contactor welded closed (E-171 confirmed); contactor kit installed under district escort, unit restarted, output normal at departure inside the access window."
+    },
+    {
+      "target": "willowmere-6/INV-04",
+      "procedure": "visual",
+      "result": "AC section assembly failed (E-149 confirmed). Unit is on the approved Q3 capital replacement list; repair requires the discontinued remanufactured section (INV-SECTION-EOL, 3-day factory lead). No repair performed without the part on hand."
+    },
+    {
+      "target": "redfern-1/INV-03",
+      "procedure": "visual",
+      "result": "String B source-circuit fuse blown; 15A fuse replaced from kit, string current back to 6.0 A at departure."
+    }
+  ]
+}

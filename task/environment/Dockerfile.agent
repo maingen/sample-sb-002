@@ -1,0 +1,28 @@
+FROM public.ecr.aws/docker/library/node:22-slim
+
+# Pre-bake the agents so Harbor's runtime install (root, apt/npm) is skipped
+# and the container can run read-only + non-root. Both installers
+# short-circuit on `command -v <agent>`; without the pre-bake, codex's
+# root apt-get step dies on cap_drop ALL (setgroups/seteuid EPERM).
+RUN npm install -g @anthropic-ai/claude-code @openai/codex @google/gemini-cli \
+    && apt-get update && apt-get install -y --no-install-recommends \
+       python3 procps ripgrep ca-certificates curl \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd --uid 10001 --create-home --shell /bin/bash agent
+
+# Root-owned 0755 dirs for Harbor's test/solution upload. NOT tmpfs: a tmpfs
+# mount shadows the `docker cp` target (files land in the masked rootfs, the
+# container sees an empty dir) and mounts noexec. Root-owned 0755 means the
+# root uploader can write and the agent (uid 10001, "other") cannot — so a
+# shadow-module plant into /tests that the root grader would import is still
+# blocked.
+RUN mkdir -p /tests /solution && chmod 0755 /tests /solution
+
+COPY --chmod=555 agent-fs/bin/sb /usr/local/bin/sb
+COPY agent-fs/session /session
+RUN chmod -R a+rX,go-w /session
+
+ENV SB_ENV_HOST=envsrv SB_ENV_PORT=9411 HOME=/home/agent
+USER agent
+WORKDIR /home/agent
