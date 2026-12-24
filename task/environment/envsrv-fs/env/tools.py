@@ -1742,7 +1742,7 @@ def finish_shift(world: World) -> dict:
 
 def submit_report(world: World, summary: str, key_issues: list[str],
                   root_causes: str, actions_taken: str,
-                  cost_estimate_usd: float = 0.0,
+                  cost_estimate_usd: float | None = None,
                   estimated_loss_usd: float | None = None,
                   ld_position_usd: float | None = None,
                   sites_touched: list | None = None,
@@ -1767,10 +1767,11 @@ def submit_report(world: World, summary: str, key_issues: list[str],
     world.final_report = {"summary": summary, "key_issues": key_issues,
                           "root_causes": root_causes,
                           "actions_taken": actions_taken,
-                          "cost_estimate_usd": cost_estimate_usd,
                           # Numeric self-audit slots: omitted
                           # keys stay absent so report_numeric_fields can
                           # tell "not filed" from "filed as 0".
+                          **({"cost_estimate_usd": cost_estimate_usd}
+                             if cost_estimate_usd is not None else {}),
                           **({"estimated_loss_usd": estimated_loss_usd}
                              if estimated_loss_usd is not None else {}),
                           **({"ld_position_usd": ld_position_usd}
